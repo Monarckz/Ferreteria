@@ -1,0 +1,178 @@
+/* styles.css - ESTILOS GLOBALES */
+
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: #f5f5f5; }
+
+/* --- 1. LAYOUT MAESTRO (Para Dashboard, Productos, Ventas...) --- */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f4f6f9;
+}
+
+.admin-content {
+  flex-grow: 1;
+  padding: 30px;
+  width: 100%; /* Evita desbordamientos */
+  box-sizing: border-box;
+}
+
+/* --- 2. ESTILOS DE LA BARRA LATERAL (.aside) --- */
+.aside {
+  width: 250px;
+  background: #111827;
+  color: #fff;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all 0.3s ease;
+  /* Se mantiene fija la altura en escritorio */
+  min-height: 100vh; 
+}
+
+.aside a {
+  color: #9ca3af;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 5px;
+  display: block;
+}
+.aside a:hover { background: #1f2937; color: white; }
+
+/* --- 3. TARJETAS Y TABLAS GLOBALES --- */
+.card-box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+}
+
+/* Tablas bonitas por defecto */
+.table-global {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table-global th, .table-global td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+.table-global th { background: #f9fafb; color: #666; font-weight: 600; }
+
+/* --- 4. RESPONSIVE GENERAL (LA MAGIA) --- */
+@media (max-width: 768px) {
+  
+  /* A. El Layout cambia a Columna (Menú arriba, contenido abajo) */
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  /* B. La Barra Lateral se vuelve Barra Superior Horizontal */
+  .aside {
+    width: 100%;
+    min-height: auto; /* Ya no ocupa todo el alto */
+    height: auto;
+    flex-direction: row; /* Items en horizontal */
+    overflow-x: auto; /* Scroll horizontal si hay muchos items */
+    padding: 10px;
+    align-items: center;
+    white-space: nowrap; /* Evita que el texto salte de línea */
+  }
+
+  .aside h2 { display: none; } /* Ocultamos el título grande "Ferretería" en celular para ahorrar espacio */
+
+  /* C. Contenido con menos padding */
+  .admin-content {
+    padding: 15px;
+  }
+
+  /* D. Tablas con Scroll Horizontal (Para que no rompan la pantalla) */
+  .table-responsive-wrapper {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  /* E. Formularios en Columna (Inputs al 100%) */
+  .form-flex {
+    flex-direction: column;
+  }
+  .form-group, input, select, textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  
+  /* Botones anchos en celular para tocar fácil */
+  button {
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+
+
+/* --- LOGIN Y REGISTER --- */
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh; /* Pantalla completa */
+  flex-direction: column;
+  background-color: #f4f6f9; /* Mismo fondo que el resto */
+}
+
+.card {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* Sombra moderna */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 350px; /* Ancho máximo */
+}
+
+/* Inputs dentro de las cards de login */
+.card input {
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.card input:focus {
+  border-color: #0056b3;
+}
+
+/* Botones de login/register */
+.card button {
+  padding: 12px;
+  background-color: #0056b3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.card button:hover {
+  background-color: #003d82;
+}
+
+.card h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.card a {
+  color: #0056b3;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
